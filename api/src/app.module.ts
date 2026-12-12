@@ -3,11 +3,6 @@ import { ScheduleModule } from "@nestjs/schedule";
 import { AppConfigModule } from "./config/config.module";
 import { DatabaseModule } from "./database/database.module";
 import { ProviderModule } from "./provider/provider.module";
-import { HealthController } from "./health/health.controller";
-import { QuotesController } from "./quotes/quotes.controller";
-import { ConversionsController } from "./conversions/conversions.controller";
-import { WebhooksController } from "./webhooks/webhooks.controller";
-import { BalancesController } from "./balances/balances.controller";
 import { QuotesModule } from "./quotes/quotes.module";
 import { ConversionsModule } from "./conversions/conversions.module";
 import { SequelizeModule } from "@nestjs/sequelize";
@@ -31,17 +26,12 @@ const config: AppConfigService = new AppConfigService();
             uri: config.databaseUrl,
             models: [Conversion, Quote, Event, Balance],
             autoLoadModels: true,
+            synchronize: false,
         }),
         WebhooksModule,
         BalancesModule,
         ScheduleModule.forRoot(),
     ],
-    controllers: [
-        HealthController,
-        QuotesController,
-        ConversionsController,
-        WebhooksController,
-        BalancesController,
-    ],
+    controllers: [],
 })
 export class AppModule {}

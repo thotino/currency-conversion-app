@@ -13,7 +13,7 @@ async function bootstrap(): Promise<void> {
             forbidNonWhitelisted: true,
         }),
     );
-
+    app.enableShutdownHooks();
     const config = app.get(AppConfigService);
     await app.listen(config.port, "0.0.0.0");
 }
