@@ -9,7 +9,10 @@ import {
     BadRequestException,
     ConflictException,
 } from "@nestjs/common";
-import { CreateConversionDto } from "./dtos/create-conversion.dto";
+import {
+    CreateConversionBodyDto,
+    CreateConversionHeadersDto,
+} from "./dtos/create-conversion.dto";
 import { ConversionsService } from "./conversions.service";
 import { QuoteNotFoundError } from "src/errors/QuoteNotFoundError";
 import { AlreadyConsumedQuoteError } from "src/errors/AlreadyConsumedQuoteError";
@@ -21,11 +24,11 @@ export class ConversionsController {
 
     @Post()
     async create(
-        @Body() body: CreateConversionDto,
-        @Headers("X-Idempotency-Key") idempotencyKey: string,
+        @Body() body: CreateConversionBodyDto,
+        @Headers() headers: CreateConversionHeadersDto,
     ) {
         try {
-            if (idempotencyKey == null) {
+            if (headers.idempotencyKey == null) {
                 throw new BadRequestException(
                     "X-Idempotency-Key header is required",
                 );
@@ -33,7 +36,7 @@ export class ConversionsController {
             const conversion = await this.conversionsService.create(
                 body.userId,
                 body.quoteId,
-                idempotencyKey,
+                headers.idempotencyKey,
             );
             return conversion;
         } catch (error) {

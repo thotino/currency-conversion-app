@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsString } from "class-validator";
 
-export class CreateConversionDto {
+export class CreateConversionBodyDto {
     @IsString()
     @IsNotEmpty()
     userId!: string;
@@ -8,4 +8,10 @@ export class CreateConversionDto {
     @IsString()
     @IsNotEmpty()
     quoteId!: string;
+}
+
+export class CreateConversionHeadersDto {
+    @IsString()
+    @IsNotEmpty()
+    idempotencyKey!: string
 }
