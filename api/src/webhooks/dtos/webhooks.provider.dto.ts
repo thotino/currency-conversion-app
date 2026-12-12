@@ -20,9 +20,11 @@ class WebhooksProviderDataDto {
     status?: WebhookEventDataStatus;
 
     @IsEnum(Currency)
+    @IsOptional()
     sourceCurrency?: Currency;
 
     @IsEnum(Currency)
+    @IsOptional()
     targetCurrency?: Currency;
 
     @Type(() => Number)
