@@ -20,7 +20,9 @@ export class ProviderClient {
 
     async getCurrentRates() {
         const timeout = AbortSignal.timeout(500);
-        const response = await fetch(`${this.baseUrl}/v1/rates`, { signal: timeout });
+        const response = await fetch(`${this.baseUrl}/v1/rates`, {
+            signal: timeout,
+        });
         if (!response.ok) {
             throw new Error("ERR_FAILED_FETCHING_RATES");
         }
@@ -36,9 +38,9 @@ export class ProviderClient {
         const timeout = AbortSignal.timeout(1000);
         const response = await fetch(`${this.baseUrl}/v1/conversions`, {
             method: "POST",
-            headers: { 
+            headers: {
                 "Content-Type": "application/json",
-                "X-Test-Scenario": "reject" // "happy_path" / "reject" / "out_of_order"
+                "X-Test-Scenario": "happy_path", // "happy_path" / "reject" / "out_of_order"
             },
             body: JSON.stringify({
                 amount,
@@ -46,11 +48,11 @@ export class ProviderClient {
                 targetCurrency,
                 externalReference: reference,
             }),
-            signal: timeout
+            signal: timeout,
         });
         return {
             status: response.status,
             message: await response.json(),
-        }
+        };
     }
 }
