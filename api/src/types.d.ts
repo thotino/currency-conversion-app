@@ -4,14 +4,14 @@ import {
     WebhookEventDataStatus,
     WebhookEventProcessingStatus,
 } from "./constants";
-export interface MoneyInterface {
-    amount: number;
+export interface IMoney {
+    amount: bigint;
     currency: Currency;
 }
-export interface QuoteInterface {
-    source: MoneyInterface;
-    target: MoneyInterface;
-    fees: MoneyInterface;
+export interface IQuote {
+    source: IMoney;
+    target: IMoney;
+    fees: IMoney;
     rate: number;
     expiration: Date;
 }
