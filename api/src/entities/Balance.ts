@@ -10,7 +10,7 @@ export default class Balance {
         this.#balanceByCurrency = new Map<Currency, Money>();
         for (const currency of Object.values(Currency) as Currency[]) {
             const money =
-                moneyByCurrency.get(currency) ?? Money.from(0, currency);
+                moneyByCurrency.get(currency) ?? Money.fromMinor(0, currency);
             this.#balanceByCurrency.set(currency, money);
         }
     }

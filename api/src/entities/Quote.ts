@@ -1,7 +1,7 @@
 import Money from "./Money";
-import { MoneyInterface } from "src/types";
+import { IMoney, IQuote } from "src/types";
 import { addSeconds, isPast } from "date-fns";
-export default class Quote {
+export default class Quote implements IQuote {
     #id: string;
     #source: Money;
     #target: Money;
@@ -53,19 +53,19 @@ export default class Quote {
 
     static from(
         id: string,
-        source: MoneyInterface,
-        target: MoneyInterface,
-        fees: MoneyInterface,
+        source: IMoney,
+        target: IMoney,
+        fees: IMoney,
         rate: number,
         expiration: Date,
         consumed: boolean,
     ) {
         return new Quote(
             id,
-            Money.from(source.amount, source.currency),
-            Money.from(target.amount, target.currency),
+            Money.fromMinor(source.amount, source.currency),
+            Money.fromMinor(target.amount, target.currency),
             rate,
-            Money.from(fees.amount, fees.currency),
+            Money.fromMinor(fees.amount, fees.currency),
             expiration,
             consumed,
         );
