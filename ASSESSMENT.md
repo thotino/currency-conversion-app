@@ -1,6 +1,5 @@
-# Currency conversion — Cas pratique
+# Fintech - Currency conversion
 
-Squelette de départ. Le sujet du cas est fourni séparément par mail.
 
 ## Prérequis
 
