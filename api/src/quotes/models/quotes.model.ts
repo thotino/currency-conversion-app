@@ -8,7 +8,7 @@ import {
     HasOne,
 } from "sequelize-typescript";
 import { Conversion } from "src/conversions/models/conversions.model";
-import type { MoneyInterface } from "src/types";
+import type { IMoney } from "src/types";
 
 @Table({
     timestamps: true,
@@ -20,13 +20,13 @@ export class Quote extends Model {
     declare id: string;
 
     @Column({ type: DataTypes.JSON, allowNull: false })
-    declare source: MoneyInterface;
+    declare source: IMoney;
 
     @Column({ type: DataTypes.JSON, allowNull: false })
-    declare target: MoneyInterface;
+    declare target: IMoney;
 
     @Column({ type: DataTypes.JSON, allowNull: false })
-    declare fees: MoneyInterface;
+    declare fees: IMoney;
 
     @Column({ type: DataTypes.NUMBER, allowNull: false })
     declare rate: number;

@@ -48,10 +48,10 @@ describe("Quotes", () => {
             quotesService.create.mockResolvedValueOnce(
                 new Quote(
                     "UUID",
-                    Money.from(1, Currency.EUR),
-                    Money.from(1, Currency.GBP),
+                    Money.fromMinor(BigInt(1), Currency.EUR),
+                    Money.fromMinor(BigInt(1), Currency.GBP),
                     0,
-                    Money.from(1, Currency.EUR),
+                    Money.fromMinor(BigInt(1), Currency.EUR),
                 ),
             );
             const response = await request(app.getHttpServer())
