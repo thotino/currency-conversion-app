@@ -3,6 +3,7 @@ import Money from "../Money";
 import { Currency } from "src/constants";
 import { InvalidMoneyOperationError } from "src/errors/InvalidMoneyOperationError";
 import { NegativeAmountMoneyOperationError } from "src/errors/NegativeAmountMoneyOperationError";
+import { InvalidMoneyAmountError } from "src/errors/InvalidMoneyAmountError";
 
 // Parsing errors (invalid rate or decimal amount) have no dedicated class yet:
 // replace the generic toThrow() with the error class once it exists.
@@ -19,7 +20,7 @@ describe("Money", () => {
         });
         test("should throw if the amount is negative", () => {
             expect(() => Money.fromMinor(-1n, Currency.EUR)).toThrow(
-                NegativeAmountMoneyOperationError,
+                InvalidMoneyAmountError,
             );
         });
     });
@@ -59,7 +60,7 @@ describe("Money", () => {
         });
         test("should throw if the amount is negative", () => {
             expect(() => Money.fromDecimal("-1.00", Currency.EUR)).toThrow(
-                NegativeAmountMoneyOperationError,
+                InvalidMoneyAmountError,
             );
         });
     });
@@ -118,7 +119,7 @@ describe("Money", () => {
                 Money.fromMinor(100n, Currency.EUR).subtract(
                     Money.fromMinor(101n, Currency.EUR),
                 ),
-            ).toThrow(NegativeAmountMoneyOperationError);
+            ).toThrow(InvalidMoneyAmountError);
         });
         test("should return a new instance without mutating the operands", () => {
             const left = Money.fromMinor(100n, Currency.EUR);

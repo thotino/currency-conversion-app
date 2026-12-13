@@ -2,7 +2,6 @@ import { Currency } from "src/constants";
 import { InvalidMoneyAmountError } from "src/errors/InvalidMoneyAmountError";
 import { InvalidMoneyOperationError } from "src/errors/InvalidMoneyOperationError";
 import { InvalidRateError } from "src/errors/InvalidRateError";
-import { NegativeAmountMoneyOperationError } from "src/errors/NegativeAmountMoneyOperationError";
 import { IMoney } from "src/types";
 const RATE_DECIMALS = 8;
 const RATE_PATTERN = /^\d+(\.\d{1,8})?$/;
@@ -59,7 +58,7 @@ export default class Money implements IMoney {
         public readonly currency: Currency,
     ) {
         if (amount < 0n) {
-            throw new NegativeAmountMoneyOperationError();
+            throw new InvalidMoneyAmountError(amount.toString());
         }
     }
     add(other: Money) {
