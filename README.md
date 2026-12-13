@@ -55,6 +55,24 @@ Les timers ne lancent pas de traitement immediat au demarrage. Pour tester un pa
 - Le provider stocke ses conversions dans une `Map` en memoire (`provider/src/store.ts`). Ces donnees, ainsi que son compteur de references, sont perdues a chaque redemarrage.
 - PostgreSQL est conserve dans le volume Docker `db-data`.
 
+### Gestion des montants
+
+Les montants sont representes par l'objet de valeur `Money` (`api/src/entities/Money.ts`). Il ne manipule jamais de nombre flottant : un montant est un `bigint` exprime en unites mineures (centimes). Par exemple, 108,12 USD est stocke `10812n`. Le contexte et les choix sont detailles dans `DECISIONS.md`, section « Gestion des montants ».
+
+| Element | Comportement |
+| --- | --- |
+| Decimales par devise | `CURRENCY_DECIMALS` : 2 pour EUR, USD et GBP. |
+| `Money.fromMinor(10812n, USD)` | Cree un montant a partir d'unites mineures. |
+| `Money.fromDecimal("108.12", USD)` | Parse une chaine decimale sans passer par un `number`. Refuse les formats invalides et les decimales en trop (`"1.005"` en EUR). |
+| `add`, `subtract`, `isGreaterThanOrEqual` | Arithmetique entiere exacte ; refusent deux devises differentes (`InvalidMoneyOperationError`). |
+| `multiplyByRate("1.081234", USD)` | Seul point d'arrondi : taux mis a l'echelle 10^8, une division finale, arrondi au demi pair. |
+| `toDecimalString()`, `toJSON()` | Serialisent le montant en chaine : `{ "amount": "108.12", "currency": "USD" }`. |
+| Montant negatif ou mal forme | `InvalidMoneyAmountError`. Taux invalide : `InvalidRateError`. |
+
+Tests unitaires : `npx vitest run src/entities/__tests__/Money.test.ts` depuis `api/`, avec Node 26.
+
+La migration du reste de l'API vers `Money` en `bigint` est en cours : le build TypeScript ne passe pas encore et `POST /quotes` n'est pas fonctionnel. La liste des travaux restants est dans `DECISIONS.md`.
+
 ## Developpement local
 
 ### Prerequis
