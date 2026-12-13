@@ -79,10 +79,10 @@ describe("Conversions", () => {
                     ConversionStatus.CREATED,
                     new Quote(
                         "UUID",
-                        Money.from(0, Currency.EUR),
-                        Money.from(0, Currency.GBP),
+                        Money.fromMinor(BigInt(0), Currency.EUR),
+                        Money.fromMinor(BigInt(0), Currency.GBP),
                         0,
-                        Money.from(1, Currency.EUR),
+                        Money.fromMinor(BigInt(1), Currency.EUR),
                     ),
                 ),
             );

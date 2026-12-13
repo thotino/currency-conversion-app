@@ -49,27 +49,27 @@ describe("Conversions", () => {
         });
         const expiredQuote = new Quote(
             "UUID",
-            Money.from(1, Currency.EUR),
-            Money.from(1, Currency.GBP),
+            Money.fromMinor(1, Currency.EUR),
+            Money.fromMinor(1, Currency.GBP),
             1,
-            Money.from(1, Currency.EUR),
+            Money.fromMinor(1, Currency.EUR),
             new Date("2026-01-01T23:00"),
         );
         const consumedQuote = new Quote(
             "UUID",
-            Money.from(1, Currency.EUR),
-            Money.from(1, Currency.GBP),
+            Money.fromMinor(1, Currency.EUR),
+            Money.fromMinor(1, Currency.GBP),
             1,
-            Money.from(1, Currency.EUR),
+            Money.fromMinor(1, Currency.EUR),
             now,
             true,
         );
         const validQuote = new Quote(
             quoteId,
-            Money.from(1, Currency.EUR),
-            Money.from(1, Currency.GBP),
+            Money.fromMinor(1, Currency.EUR),
+            Money.fromMinor(1, Currency.GBP),
             1,
-            Money.from(1, Currency.EUR),
+            Money.fromMinor(1, Currency.EUR),
             now,
             true,
         );
@@ -212,10 +212,10 @@ describe("Conversions", () => {
         const now = new Date("2026-01-01T23:30");
         const validQuote = new Quote(
             quoteId,
-            Money.from(1, Currency.EUR),
-            Money.from(1, Currency.GBP),
+            Money.fromMinor(1, Currency.EUR),
+            Money.fromMinor(1, Currency.GBP),
             1,
-            Money.from(1, Currency.EUR),
+            Money.fromMinor(1, Currency.EUR),
             now,
             true,
         );
