@@ -21,10 +21,10 @@ describe("Balances", () => {
     test("should build a new balance", async () => {
         const quote = new Quote(
             "RANDOM_ID",
-            Money.from(1, Currency.EUR),
-            Money.from(1, Currency.GBP),
+            Money.fromMinor(1, Currency.EUR),
+            Money.fromMinor(1, Currency.GBP),
             1,
-            Money.from(1, Currency.EUR),
+            Money.fromMinor(1, Currency.EUR),
         );
         conversionsService.findAll.mockResolvedValueOnce([
             new Conversion(

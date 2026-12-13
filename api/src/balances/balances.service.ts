@@ -8,9 +8,9 @@ import { USER_ID } from "src/constants";
 const INITIAL_BALANCE = new Balance(
     USER_ID,
     new Map<Currency, Money>([
-        [Currency.EUR, Money.from(1000, Currency.EUR)],
-        [Currency.GBP, Money.from(1000, Currency.GBP)],
-        [Currency.USD, Money.from(1000, Currency.USD)],
+        [Currency.EUR, Money.fromMinor(1000, Currency.EUR)],
+        [Currency.GBP, Money.fromMinor(1000, Currency.GBP)],
+        [Currency.USD, Money.fromMinor(1000, Currency.USD)],
     ]),
 );
 
